@@ -299,7 +299,13 @@
   const POOL = 'pool';
   const ZONES = [...TIERS.map(t => t.id), POOL];            // ordre visuel haut -> bas
   const ZONE_LABEL = Object.fromEntries([...TIERS.map(t => [t.id, t.label]), [POOL, 'à classer']]);
-  const STORAGE_KEY = 'tier-list-gifs-v1';
+  // Nom du fichier de conf sans l'extension (ex. « pulls-noel ») : sert à la clé de sauvegarde
+  // et au nom du fichier exporté, pour que chaque tier list garde son propre classement.
+  const CONF_NAME = (() => {
+    const s = document.querySelector('script[src$=".js"]');
+    return s ? decodeURIComponent(s.getAttribute('src').split('/').pop()).replace(/\.js$/i, '') : 'tier-list';
+  })();
+  const STORAGE_KEY = 'tier_list_' + CONF_NAME;
 
   /* =========================================================
      ÉTAT
@@ -672,10 +678,6 @@
      ========================================================= */
   // Nom de l'image exportée = "tier_list_{nom du fichier de conf sans extension}.png"
   // (ex. tier_list_pulls-noel.png)
-  const CONF_NAME = (() => {
-    const s = document.querySelector('script[src$=".js"]');
-    return s ? decodeURIComponent(s.getAttribute('src').split('/').pop()).replace(/\.js$/i, '') : 'tier-list';
-  })();
   const EXPORT_NAME = 'tier_list_' + CONF_NAME + '.png';
   const EXPORT_COLORS = { s: '#ff7f7f', a: '#ffb86b', b: '#ffe17a', c: '#a6e687', d: '#7fb8ff', pool: '#353b47' };
   const FONT = 'system-ui, "Segoe UI", Roboto, Arial, sans-serif';
