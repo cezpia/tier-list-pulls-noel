@@ -241,8 +241,8 @@
 </header>
 
 <p class="hint">
-  <strong>Souris / doigt :</strong> glissez un GIF dans une tier. Sur téléphone, appuyez sur un GIF puis choisissez sa tier dans la barre du bas.<br>
-  <strong>Clavier :</strong> Tab pour aller sur un GIF, Entrée pour le sélectionner (ou <kbd>1</kbd> à <kbd>5</kbd> pour le ranger directement dans la catégorie correspondante, <kbd>P</kbd> pour le remettre à trier), flèches haut/bas pour changer de catégorie, flèches gauche/droite pour passer d'un GIF à l'autre.
+  <strong>Souris / doigt :</strong> glissez simplement une image dans une catégorie. Sur téléphone, appuyez sur une image puis choisissez sa catégorie dans la barre du bas.<br>
+  <strong>Clavier :</strong> Tab pour aller sur une image, Entrée pour le sélectionner (ou <kbd>1</kbd> à <kbd>5</kbd> pour le ranger directement dans la catégorie correspondante, <kbd>P</kbd> pour le remettre à trier), flèches haut/bas pour changer de catégorie, flèches gauche/droite pour passer d'une image à l'autre.
 </p>
 
 <div class="share-row">
@@ -256,7 +256,7 @@
 
   <section class="pool-section" aria-labelledby="pool-title">
     <h2 id="pool-title">À classer <span id="count"></span></h2>
-    <div id="pool" class="zone pool" data-zone="pool" role="group" aria-label="GIFs à classer"></div>
+    <div id="pool" class="zone pool" data-zone="pool" role="group" aria-label="Images à classer"></div>
   </section>
 </main>
 
@@ -409,7 +409,7 @@
     if (!it || !el) return;
     el.setAttribute('aria-label',
       `${it.name}, ${ZONE_LABEL[placement[id]]}. ` +
-      `Entrée : sélectionner. 1 à 5 : ranger. P : remettre à trier. Flèches : changer de tier ou de GIF.`);
+      `Entrée : sélectionner. 1 à 5 : ranger. P : remettre à trier. Flèches : changer de catégorie ou d'image.`);
   }
 
   function place(id, zone, before = null) {
@@ -429,7 +429,7 @@
       if (!msg) {
         msg = document.createElement('p');
         msg.className = 'empty-msg';
-        msg.textContent = 'Aucun GIF à classer.';
+        msg.textContent = 'Aucune image à classer.';
         pool.appendChild(msg);
       }
     } else if (msg) {
@@ -464,7 +464,7 @@
       // aperçu en grand (première présentation : l'image est chargée en entier, animée si GIF)
       previewImg.src = it.src;
       previewImg.alt = it.name;
-      barName.textContent = 'Ranger ce GIF dans :';
+      barName.textContent = 'Ranger cette image dans :';
       overlay.hidden = false;
       announce(`${it.name} sélectionné. Choisissez une catégorie.`);
     } else {
@@ -655,13 +655,13 @@
      AJOUT MANUEL ET RESET
      ========================================================= */
   document.getElementById('reset').addEventListener('click', () => {
-    if (!confirm('Remettre tous les GIFs dans « À classer » ?')) return;
+    if (!confirm('Remettre toutes les images dans « À classer » ?')) return;
     select(null);
     items.forEach(it => place(it.id, POOL));
     placement = Object.fromEntries(items.map(it => [it.id, POOL]));
     save();
     updateCount();
-    announce('Tous les GIFs sont remis à classer.');
+    announce('Toutes les images sont remises à classer.');
   });
 
   /* =========================================================
@@ -799,7 +799,7 @@
       await Promise.all(allIds.map(async id => frames.set(id, await loadLastFrame(byId.get(id).src))));
       const failed = allIds.filter(id => !frames.get(id)).length;
       if (allIds.length && failed === allIds.length) {
-        throw new Error('Aucun GIF chargé (restriction CORS de l’hébergeur ?)');
+        throw new Error('Aucune image chargée (restriction CORS de l’hébergeur ?)');
       }
 
       const canvas = document.createElement('canvas');
@@ -877,10 +877,10 @@
       a.click();
       a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 2000);
-      announce(failed ? `Image téléchargée (${failed} GIF(s) non chargé(s)).` : 'Image du classement téléchargée.');
+      announce(failed ? `Image téléchargée (${failed} image(s) non chargée(s)).` : 'Image du classement téléchargée.');
     } catch (err) {
       console.error(err);
-      alert("Impossible de créer l'image : les GIFs ne peuvent pas être exportés depuis cette page (restriction de l'hébergeur d'images).");
+      alert("Impossible de créer l'image : les images ne peuvent pas être exportées depuis cette page (restriction de l'hébergeur d'images).");
     } finally {
       btn.disabled = false;
     }
