@@ -453,7 +453,15 @@
     announce(`${it.name} : ${ZONE_LABEL[zone]}.`);
   }
 
+  // Sur téléphone, le navigateur envoie un « clic fantôme » juste après le toucher qui a
+  // ouvert l'aperçu : il tombe sur la barre ou le fond et ferme / trie l'image sans rien demander.
+  // On ignore donc les clics pendant un court instant après chaque ouverture ou fermeture.
+  const GHOST_CLICK_MS = 400;
+  let lastOverlayChange = -Infinity;
+  const recentlyChanged = () => performance.now() - lastOverlayChange < GHOST_CLICK_MS;
+
   function select(id) {
+    lastOverlayChange = performance.now();
     if (selectedId) {
       const prev = cards.get(selectedId);
       if (prev) { prev.classList.remove('selected'); prev.setAttribute('aria-pressed', 'false'); }
@@ -477,10 +485,14 @@
 
   // Clic en dehors de l'image (fond, zone de choix vide) ou sur la croix : on désélectionne
   overlay.addEventListener('click', e => {
+    if (recentlyChanged()) return;
     if (e.target.closest('#preview-img, #bar button, #preview-close')) return;
     select(null);
   });
-  previewClose.addEventListener('click', () => select(null));
+  previewClose.addEventListener('click', () => {
+    if (recentlyChanged()) return;
+    select(null);
+  });
 
   function toggleSelect(id) {
     select(selectedId === id ? null : id);
@@ -536,7 +548,7 @@
   // Bouton "dans la barre" (tap sur téléphone ou clic)
   bar.addEventListener('click', e => {
     const btn = e.target.closest('button');
-    if (!btn || !selectedId) return;
+    if (!btn || !selectedId || recentlyChanged()) return;
     if (btn.dataset.zone) {
       const id = selectedId;
       select(null);
