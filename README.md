@@ -1,1 +1,1 @@
-# tier-list-pulls_noel
+# tier-list-pulls-noel
