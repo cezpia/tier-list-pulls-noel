@@ -4,6 +4,9 @@
 
 window.TIER_CONFIG = {
 
+  // Titre de la tier list (en-tête de la page et image exportée)
+  title: 'Tier list Pulls de Noël',
+
   // Les 5 labels des catégories, de haut en bas (S, A, B, C, D)
   labels: [
     'Fashion Week au pôle Nord',
