@@ -184,10 +184,12 @@
     position: fixed; inset: 0; z-index: 60;
     display: flex; align-items: center; justify-content: center;
     padding: 16px; background: rgba(8, 9, 12, 0.84);
+    overflow-y: auto;                   /* petit écran : on peut défiler pour atteindre la barre */
   }
   .overlay-inner {
     display: flex; flex-direction: column; align-items: center; gap: 16px;
-    width: 100%; max-width: 960px; max-height: 100%;
+    width: 100%; max-width: 960px;
+    margin: auto;                       /* centré, mais sans être coupé en haut si ça dépasse */
   }
   .preview { position: relative; max-width: 100%; }
   .preview img {
@@ -517,7 +519,11 @@
      (fonctionne sur PC, tablette et téléphone)
      ========================================================= */
   const DRAG_THRESHOLD = 8; // px avant de considérer que c'est un glisser et non un tap
-  let drag = null;          // { id, card, pid, x, y, active, ghost, hover }
+  // Défilement automatique : si l'image approche du bord haut ou bas de l'écran, la page défile.
+  const AUTOSCROLL_EDGE = 45;   // px depuis le bord où le défilement commence
+  const AUTOSCROLL_MAX = 9;     // px par image (vitesse maximale, au bord même)
+  let autoScrollRaf = null;
+  let drag = null;          // { id, card, pid, x, y, px, py, active, ghost, hover }
 
   function zoneAt(x, y) {
     const hit = document.elementFromPoint(x, y);
@@ -541,8 +547,25 @@
     d.hover = zoneEl;
   }
 
+  // Tourne tant qu'on glisse : fait défiler la page si le doigt/la souris est près d'un bord,
+  // et met à jour la catégorie survolée (la page bouge même si le doigt ne bouge pas).
+  function autoScrollTick() {
+    autoScrollRaf = null;
+    if (!drag || !drag.active) return;
+    const h = window.innerHeight;
+    let dy = 0;
+    if (drag.py < AUTOSCROLL_EDGE) dy = -AUTOSCROLL_MAX * (AUTOSCROLL_EDGE - drag.py) / AUTOSCROLL_EDGE;
+    else if (drag.py > h - AUTOSCROLL_EDGE) dy = AUTOSCROLL_MAX * (drag.py - (h - AUTOSCROLL_EDGE)) / AUTOSCROLL_EDGE;
+    if (dy) {
+      window.scrollBy(0, dy);
+      setHover(drag, zoneAt(drag.px, drag.py));
+    }
+    autoScrollRaf = requestAnimationFrame(autoScrollTick);
+  }
+
   function startDrag(e) {
     drag.active = true;
+    autoScrollRaf = requestAnimationFrame(autoScrollTick);
     const r = drag.card.getBoundingClientRect();
     const ghost = drag.card.cloneNode(true);
     ghost.classList.add('ghost');
@@ -564,6 +587,7 @@
 
   function endDrag(e, d) {
     const { id, ghost } = d;
+    if (autoScrollRaf) { cancelAnimationFrame(autoScrollRaf); autoScrollRaf = null; }
     const zoneEl = zoneAt(e.clientX, e.clientY);
     if (ghost) ghost.remove();
     d.card.classList.remove('placeholder');
@@ -583,11 +607,13 @@
     if (e.button !== 0 && e.pointerType === 'mouse') return;
     const card = e.target.closest('.card');
     if (!card) return;
-    drag = { id: card.dataset.id, card, pid: e.pointerId, x: e.clientX, y: e.clientY, active: false, ghost: null, hover: null };
+    drag = { id: card.dataset.id, card, pid: e.pointerId, x: e.clientX, y: e.clientY, px: e.clientX, py: e.clientY, active: false, ghost: null, hover: null };
   }
 
   window.addEventListener('pointermove', e => {
     if (!drag || e.pointerId !== drag.pid) return;
+    drag.px = e.clientX;
+    drag.py = e.clientY;
     if (!drag.active) {
       if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < DRAG_THRESHOLD) return;
       startDrag(e);
@@ -657,6 +683,7 @@
     const saved = loadSaved();
     GIF_SOURCES.forEach((src, i) => {
       const id = 'u:' + src;
+      if (byId.has(id)) return;   // lien en double dans la conf : on ne l'affiche qu'une fois
       // numéro = position dans le fichier de conf (1 pour le premier lien)
       const item = { id, src, num: i + 1, name: nameFromFile(src.split('/').pop()) };
       items.push(item);
@@ -819,7 +846,9 @@
           const bx = x + THUMB - tw - 22, by = ty + THUMB - 36;
           ctx.fillStyle = 'rgba(0, 0, 0, 0.75)';
           ctx.beginPath();
-          ctx.roundRect(bx, by, tw + 16, 28, 14);
+          // roundRect n'existe pas sur les anciens navigateurs : rectangle simple en repli
+          if (ctx.roundRect) ctx.roundRect(bx, by, tw + 16, 28, 14);
+          else ctx.rect(bx, by, tw + 16, 28);
           ctx.fill();
           ctx.fillStyle = '#ffffff';
           ctx.fillText(num, x + THUMB - 14, by + 14);
