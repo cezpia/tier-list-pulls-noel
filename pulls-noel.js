@@ -22,8 +22,31 @@ window.TIER_CONFIG = {
   // Liens des images : GIF (animés ou non), PNG, WEBP, JPEG...
   // Numéro = position dans cette liste (le premier lien est #1).
   images: [
-    'https://i.ibb.co/1tgnk8Cj/2fb60560b4c6a5506f24a64b9eae91cb.png',
-    'https://i.ibb.co/GKpG8sY/71h-Wdsi-Vnc-L-AC-AIweblab1392912-T3-FMavif-SF679-679-PQ70.png',
-    'https://i.ibb.co/vxt6ywGv/s7-1339865-lifestyle.png'
+    'https://i.ibb.co/xqYqhyZL/Fishing-Christmas-Crewneck-Funny-Santa-Trout-Fish-Holiday-Sweatshirt.jpg',
+    'https://i.ibb.co/XxWHn5FN/13-Diy-Ugly-Christmas-Sweater-Ideas-to-Make-at-Home.jpg',
+    'https://i.ibb.co/8gZKZfx9/Boden-Clothing-for-Women-and-Children-1.jpg',
+    'https://i.ibb.co/9S1Yx2w/Boden-Clothing-for-Women-and-Children.jpg',
+    'https://i.ibb.co/4ZxV1SmG/boys-christmas-outfit-Google-Shopping.jpg',
+    'https://i.ibb.co/zTfQRzFx/Christmas-sweater-jumper.jpg',
+    'https://i.ibb.co/wFMBpxwX/Pull-Ugly-Christmas-Sweater-porte-par-Snoop-Dog-par-Mother-Frakers.jpg',
+    'https://i.ibb.co/4gT9DyGJ/Idee-de-pull-de-Noel-moche.jpg',
+    'https://i.ibb.co/s9WZ2LJb/Joli-pull.jpg',
+    'https://i.ibb.co/twnC4qzF/Kids-Sweaters-Sweatshirts-HM-US.jpg',
+    'https://i.ibb.co/4wpdf5bZ/Pull-de-Noel-moche.jpg',
+    'https://i.ibb.co/mrSLjwq1/pull-de-Noel.jpg',
+    'https://i.ibb.co/V0JfT4Hj/telechargement-3.jpg',
+    'https://i.ibb.co/gL3j2xfR/telechargement-4.jpg',
+    'https://i.ibb.co/tMtfZpCp/telechargement-5.jpg',
+    'https://i.ibb.co/DDsmcj93/Pulls-de-Noel.jpg',
+    'https://i.ibb.co/sJ6Br6G6/telechargement-1.jpg',
+    'https://i.ibb.co/yBgt7ZR5/telechargement-2.jpg',
+    'https://i.ibb.co/zHTfW5QS/telechargement-11.jpg',
+    'https://i.ibb.co/7tMRfF33/telechargement-6.jpg',
+    'https://i.ibb.co/7t5vzXXp/telechargement-7.jpg',
+    'https://i.ibb.co/ksTbpJWc/telechargement-8.jpg',
+    'https://i.ibb.co/KpqQwcZ5/telechargement-9.jpg',
+    'https://i.ibb.co/NdL4dsVz/telechargement-10.jpg',
+    'https://i.ibb.co/Tx7nkSmp/telechargement-12.jpg',
+    'https://i.ibb.co/rfs9SnSq/telechargement-13.jpg'
   ]
 };
