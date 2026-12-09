@@ -17,7 +17,7 @@ window.TIER_CONFIG = {
   ],
 
   // Message affiché entre la tier list et les éléments à trier
-  message: 'WWWW Shyyyy et Astraaaa',
+  message: 'WWWWW Shyyyy pour la tierlist 🥳',
 
   // Liens des images : GIF (animés ou non), PNG, WEBP, JPEG...
   // Numéro = position dans cette liste (le premier lien est #1).
