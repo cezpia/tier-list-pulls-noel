@@ -241,8 +241,7 @@
 </header>
 
 <p class="hint">
-  <strong>Souris / doigt :</strong> glissez simplement une image dans une catégorie. Sur téléphone, appuyez sur une image puis choisissez sa catégorie dans la barre du bas.<br>
-  <strong>Clavier :</strong> Tab pour aller sur une image, Entrée pour le sélectionner (ou <kbd>1</kbd> à <kbd>5</kbd> pour le ranger directement dans la catégorie correspondante, <kbd>P</kbd> pour le remettre à trier), flèches haut/bas pour changer de catégorie, flèches gauche/droite pour passer d'une image à l'autre.
+  Cliquez sur une image pour l'agrandir et la classer, ou faites-la glisser directement dans la catégorie de votre choix.
 </p>
 
 <div class="share-row">
@@ -407,9 +406,7 @@
     const it = byId.get(id);
     const el = cards.get(id);
     if (!it || !el) return;
-    el.setAttribute('aria-label',
-      `${it.name}, ${ZONE_LABEL[placement[id]]}. ` +
-      `Entrée : sélectionner. 1 à 5 : ranger. P : remettre à trier. Flèches : changer de catégorie ou d'image.`);
+    el.setAttribute('aria-label', `${it.name}, ${ZONE_LABEL[placement[id]]}.`);
   }
 
   function place(id, zone, before = null) {
@@ -497,53 +494,6 @@
   function toggleSelect(id) {
     select(selectedId === id ? null : id);
   }
-
-  /* =========================================================
-     CLAVIER
-     ========================================================= */
-  const KEY_TO_ZONE = { '1': 's', '2': 'a', '3': 'b', '4': 'c', '5': 'd', p: POOL, '0': POOL, backspace: POOL, delete: POOL };
-
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && selectedId) { select(null); return; }
-
-    const card = e.target.closest && e.target.closest('.card');
-    if (!card) return;
-    const id = card.dataset.id;
-    const key = e.key.toLowerCase();
-
-    if (key === 'enter' || key === ' ') {
-      e.preventDefault();
-      toggleSelect(id);
-      return;
-    }
-
-    if (KEY_TO_ZONE[key]) {
-      e.preventDefault();
-      move(id, KEY_TO_ZONE[key]);
-      if (selectedId === id) select(null);
-      return;
-    }
-
-    if (key === 'arrowup' || key === 'arrowdown') {
-      e.preventDefault();
-      const i = ZONES.indexOf(placement[id]);
-      const j = key === 'arrowup' ? i - 1 : i + 1;
-      if (j >= 0 && j < ZONES.length) move(id, ZONES[j]);
-      return;
-    }
-
-    if (key === 'arrowleft' || key === 'arrowright') {
-      e.preventDefault();
-      const all = [...document.querySelectorAll('.card')];
-      const idx = all.indexOf(card);
-      const next = all[idx + (key === 'arrowright' ? 1 : -1)];
-      if (next) {
-        next.focus();
-        // si un GIF est sélectionné, la sélection suit le focus : une seule carte mise en évidence
-        if (selectedId) select(next.dataset.id);
-      }
-    }
-  });
 
   // Bouton "dans la barre" (tap sur téléphone ou clic)
   bar.addEventListener('click', e => {
