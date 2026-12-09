@@ -443,10 +443,13 @@
   function move(id, zone, before = null, focusCard = true) {
     const it = byId.get(id);
     if (!it) return;
+    // on garde la position de la page : le choix ne doit pas faire bouger la vue
+    const scrollY = window.scrollY;
     place(id, zone, before);
     save();
     updateCount();
-    if (focusCard) cards.get(id).focus({ preventScroll: false });
+    if (focusCard) cards.get(id).focus({ preventScroll: true });
+    window.scrollTo(0, scrollY);
     announce(`${it.name} : ${ZONE_LABEL[zone]}.`);
   }
 
