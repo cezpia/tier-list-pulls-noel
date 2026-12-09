@@ -119,7 +119,7 @@
   /* ---------- Cards (GIFs) ---------- */
   .card {
     position: relative;
-    width: clamp(88px, 16vw, 170px);
+    width: clamp(70px, 12.8vw, 136px);   /* 80 % de la taille d'origine (88–170 px) */
     aspect-ratio: 1 / 1;
     border-radius: 10px; overflow: hidden;
     background: #000; border: 2px solid transparent;
@@ -221,7 +221,7 @@
   @media (max-width: 560px) {
     .tier-label { flex-basis: 84px; font-size: 0.8rem; padding: 6px; }
     .zone { gap: 6px; padding: 6px; }
-    .card { width: clamp(78px, 26vw, 120px); }
+    .card { width: clamp(62px, 20.8vw, 96px); }   /* 80 % de la taille d'origine (78–120 px) */
     .tools button { flex: 1 1 auto; }
   }
   @media (prefers-reduced-motion: reduce) {
